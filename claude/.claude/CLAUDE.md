@@ -27,6 +27,10 @@
     `git add -N <path>` first (`git reset` undoes that if I abort).
   - Do **not** append `; exec bash` or anything else that holds the window open — let it
     close itself once the commit finishes.
+  - Watch the window once it's open, and confirm as soon as I save or close it: say whether
+    the commit landed. Run the watch on its own, not as the first step of a longer background
+    chain (push, CI) that only reports at the end. To find the window's git PID, use
+    `ps -eo pid,args | awk '$2=="git" && $3=="commit"'`: `pgrep -f` also matches its own shell.
   - Never sweep unrelated modified files into the pathspec.
 - **No `Co-Authored-By` or `Claude-Session` trailers** on any commit message.
 - **Amends are exempt:** run `git commit --amend --no-edit` directly when I ask to amend.
