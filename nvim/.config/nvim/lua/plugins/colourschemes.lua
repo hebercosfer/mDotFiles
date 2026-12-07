@@ -18,7 +18,13 @@ local M = {
     event = "VeryLazy",
     -- priority = 1000,
     config = function()
-      vim.cmd.colorscheme("tokyonight")
+      -- tokyonight is only the first choice: the theme active at the last exit wins.
+      local persist = require("util.persist_colorscheme")
+      persist.setup()
+      -- After the other VeryLazy themes' config has run (material's setup, for one).
+      vim.schedule(function()
+        persist.load("tokyonight")
+      end)
     end,
   },
   {

@@ -28,8 +28,13 @@ return {
             style = "cutie",
             -- Columns of the prompt and the list, or "auto" to match a sidebar on the left.
             cutie = { width = 60 },
-            -- `g pattern  *.lua`: the same rg search as <leader>mg, inside the locator.
-            sources = { multigrep = require("util.multigrep").source },
+            -- `g pattern  *.lua`: the same rg search as <leader>mg, inside the locator. The
+            -- other pickers mapped below, as sources: nc, np, th, gd, gi.
+            sources = vim.tbl_extend(
+              "error",
+              { multigrep = require("util.multigrep").source },
+              require("util.controlk_sources")
+            ),
           },
         },
       })
@@ -46,9 +51,9 @@ return {
       vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope: [f]ind [f]iles" })
       vim.keymap.set(
         "n",
-        "<leader>fk",
+        "<leader>k",
         "<cmd>Telescope controlk<cr>",
-        { desc = "Telescope: [f]ind [k] locator" }
+        { desc = "Telescope: Control[k] locator" }
       )
       vim.keymap.set(
         "n",
